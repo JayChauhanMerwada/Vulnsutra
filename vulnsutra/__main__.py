@@ -1,4 +1,4 @@
-"""Allow ``python -m vulnsutra`` execution."""
+"""Allow ``python -m vulnsutra``."""
 
 import sys
 

@@ -47,6 +47,12 @@ def correlate(findings: List[Finding]) -> Dict[str, Host]:
             label = f.name.replace("Tech detection: ", "").strip()
             if label and label not in h.technologies:
                 h.technologies.append(label)
+        # DNS aliases (e.g. nmap hostname:... tags) become host labels
+        for t in f.tags:
+            if t.startswith("hostname:") and len(t) > 9:
+                alias = t[len("hostname:"):]
+                if alias not in h.technologies:
+                    h.technologies.append(alias)
     for h in hosts.values():
         h.ports.sort()
         h.findings.sort(key=lambda x: -SEVERITY_RANK[x.severity])
