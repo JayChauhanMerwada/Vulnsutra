@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+venv/
+.venv/
+vulnsutra-demo/
+report/
+*.sarif
+baseline.json
+.DS_Store
