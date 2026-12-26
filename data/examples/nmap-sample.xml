@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -p 22,80,8080,3306,8443,8161,61616 -oX - 10.10.10.15 10.10.10.16" start="1702964700" startstr="2026-12-20 10:05" version="7.94" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="7" services="22,80,8080,3306,8443,8161,61616"/>
+<verbose level="1"/>
+<debugging level="0"/>
+<host starttime="1702964700" endtime="1702964855"><status state="up" reason="reset" reason_ttl="63"/>
+<address addr="10.10.10.15" addrtype="ipv4"/>
+<hostnames>
+<hostname name="legacy-app.corp.local" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="65529"><extrareason reason="reset" count="65529"/></extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="ssh" product="OpenSSH" version="7.4" extrainfo="protocol 2.0" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="http" product="Apache httpd" version="2.4.49" extrainfo="(Unix)" method="probed" conf="10"/><script id="http-server-header" output="Apache/2.4.49 (Unix)"/><script id="http-title" output="Legacy CRM - login"/><script id="vulners" output="&#xa;cpe:/a:apache:http_server:2.4.49&#xa;  CVE-2021-41773 - apache:http_server 9.8 https://avd.aquasec.com/nvd/cve-2021-41773&#xa;  CVE-2021-42013 - apache:http_server 9.8 https://avd.aquasec.com/nvd/cve-2021-42013"/></port>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="http" product="Apache Tomcat" version="9.0.30" extrainfo="manager application" method="probed" conf="10"/><script id="http-title" output="Apache Tomcat/9.0.30 - Manager"/></port>
+<port protocol="tcp" portid="3306"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="mysql" product="MySQL" version="5.7.29" extrainfo="unauthenticated" method="probed" conf="10"/><script id="mysql-info" output="&#xA;  Protocol: 10&#xA;  Version: 5.7.29-0ubuntu0.16.04.1&#xA;  Thread ID: 8&#xA;"/></port>
+</ports>
+<times srtt="1000" rttvar="500" to="100000"/>
+</host>
+<host starttime="1702964700" endtime="1702964855"><status state="up" reason="reset" reason_ttl="63"/>
+<address addr="10.10.10.16" addrtype="ipv4"/>
+<hostnames>
+<hostname name="jump-web.corp.local" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="65529"><extrareason reason="reset" count="65529"/></extraports>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="http" product="nginx" version="1.14.0" extrainfo="(Ubuntu)" method="probed" conf="10"/><script id="http-title" output="Company Portal"/></port>
+<port protocol="tcp" portid="8443"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="https" product="nginx" version="1.14.0" extrainfo="(Ubuntu)" tunnel="ssl" method="probed" conf="10"/><script id="ssl-cert" output="&#xa;Subject: commonName=jump-web.corp.local&#xa;Issuer: commonName=jump-web.corp.local&#xa;Self-signed certificate"/></port>
+<port protocol="tcp" portid="8161"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="http" product="Apache ActiveMQ" version="5.15.9" extrainfo="web console" method="probed" conf="10"/><script id="http-title" output="ActiveMQ Console"/></port>
+<port protocol="tcp" portid="61616"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="jmx-management" product="Apache ActiveMQ" method="probed" conf="10"/></port>
+</ports>
+<times srtt="1200" rttvar="500" to="100000"/>
+</host>
+<runstats><finished time="1702964855" timestr="2026-12-20 10:07:35" elapsed="155.35" summary="Nmap done at 2026-12-20 10:07:35; 2 IP addresses (2 hosts up) scanned in 155.35 seconds" exit="success"/><hosts up="2" down="0" total="2"/>
+</runstats>
+</nmaprun>

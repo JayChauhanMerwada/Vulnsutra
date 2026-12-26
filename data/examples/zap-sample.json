@@ -1,0 +1,89 @@
+{
+  "@version": "2.9.0",
+  "@generated": "2026-12-20T10:30:00",
+  "site": [
+    {
+      "@name": "http://jump-web.corp.local",
+      "@host": "10.10.10.16",
+      "@port": "80",
+      "@ssl": "false",
+      "alerts": [
+        {
+          "pluginid": "40018",
+          "alertRef": "40018",
+          "alert": "SQL Injection",
+          "name": "SQL Injection",
+          "riskcode": "3",
+          "confidence": "2",
+          "riskdesc": "High (Medium)",
+          "desc": "<p>SQL injection may be possible on the 'id' parameter of /search.php.</p>",
+          "instances": [
+            {
+              "uri": "http://10.10.10.16/search.php?id=1",
+              "method": "GET",
+              "param": "id",
+              "attack": "1' OR '1'='1",
+              "evidence": "mysql_fetch_array() error in response"
+            }
+          ],
+          "count": "1",
+          "solution": "<p>Use prepared statements.</p>",
+          "reference": "https://owasp.org/www-community/attacks/SQL_Injection",
+          "cweid": "89",
+          "wascid": "19"
+        },
+        {
+          "pluginid": "10038",
+          "alertRef": "10038",
+          "alert": "X-Frame-Options Header Not Set",
+          "name": "X-Frame-Options Header Not Set",
+          "riskcode": "2",
+          "confidence": "2",
+          "riskdesc": "Medium (Medium)",
+          "desc": "<p>X-Frame-Options header is not set on the portal responses.</p>",
+          "instances": [
+            {"uri": "http://10.10.10.16/index.html", "method": "GET"}
+          ],
+          "count": "1",
+          "solution": "<p>Add the X-Frame-Options header.</p>",
+          "cweid": "1021",
+          "wascid": "15"
+        },
+        {
+          "pluginid": "10011",
+          "alertRef": "10011",
+          "alert": "Cookie Without Secure Flag",
+          "name": "Cookie Without Secure Flag",
+          "riskcode": "1",
+          "confidence": "2",
+          "riskdesc": "Low (Medium)",
+          "desc": "<p>The session cookie is set without the Secure flag.</p>",
+          "instances": [
+            {"uri": "http://10.10.10.16/login.php", "method": "POST", "param": "PHPSESSID"}
+          ],
+          "count": "1",
+          "solution": "<p>Set the Secure attribute on cookies.</p>",
+          "cweid": "614",
+          "wascid": "13"
+        },
+        {
+          "pluginid": "10105",
+          "alertRef": "10105",
+          "alert": "User Controllable HTML Element Attribute (Potential XSS)",
+          "name": "User Controllable HTML Element Attribute (Potential XSS)",
+          "riskcode": "2",
+          "confidence": "1",
+          "riskdesc": "Medium (Low)",
+          "desc": "<p>The q parameter is reflected into an HTML attribute.</p>",
+          "instances": [
+            {"uri": "http://10.10.10.16/search.php?q=test", "method": "GET", "param": "q"}
+          ],
+          "count": "1",
+          "solution": "<p>Validate and encode user input.</p>",
+          "cweid": "79",
+          "wascid": "8"
+        }
+      ]
+    }
+  ]
+}

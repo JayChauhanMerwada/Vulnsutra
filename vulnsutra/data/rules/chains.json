@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "description": "VulnSutra attack-chain rules. A rule fires when every 'requires' block is satisfied (AND); inside a block any option may match (OR). scope=host keeps all findings on one host; scope=global allows cross-host chains. min_count raises the bar for a block. See docs/RULES.md for the full schema.",
+  "rules": [
+    {
+      "id": "VS-001",
+      "name": "Exposed admin console with weak authentication",
+      "story": "An administrative interface is internet-facing and its authentication is weak or default. An attacker can log in and take over the application or the underlying host.",
+      "severity": "high",
+      "phases": ["Initial Access"],
+      "scope": "host",
+      "requires": [
+        {"any": [{"category": "admin-panel"}, {"name_re": "(?i)\\badmin|manager|phpmyadmin|cpanel|adminer|jenkins|kibana|grafana"}]},
+        {"any": [{"category": "default-creds"}, {"category": "auth-weak"}, {"name_re": "(?i)default.?cred|weak.?pass|admin.?admin|auth.?bypass"}]}
+      ]
+    },
+    {
+      "id": "VS-002",
+      "name": "Outdated software with a known exploitable CVE",
+      "story": "An outdated component is running and a CVE is attached to the finding, i.e. a public exploit path likely exists. Patch or isolate the service before it is weaponized.",
+      "severity": "high",
+      "phases": ["Initial Access", "Execution"],
+      "scope": "host",
+      "requires": [
+        {"any": [{"category": "outdated-software"}, {"name_re": "(?i)outdated|obsolete|old version"}]},
+        {"any": [{"category": "cve-identified"}, {"has_cve": true}, {"name_re": "(?i)CVE-\\d{4}-\\d{4,7}"}, {"tags": ["exploit"]}]}
+      ]
+    },
+    {
+      "id": "VS-003",
+      "name": "Source code and configuration disclosure",
+      "story": "Version-control artifacts, backup files and/or directory listings are exposed. Chaining them usually leaks source code, credentials and internal paths - a direct foothold for deeper attacks.",
+      "severity": "medium",
+      "phases": ["Reconnaissance"],
+      "scope": "host",
+      "requires": [
+        {"any": [{"category": "vcs-exposure"}, {"category": "backup-file"}, {"category": "info-disclosure"}]},
+        {"min_count": 2, "any": [{"category": "vcs-exposure"}, {"category": "backup-file"}, {"category": "directory-listing"}, {"category": "info-disclosure"}]}
+      ]
+    },
+    {
+      "id": "VS-004",
+      "name": "SSRF bridge into the internal network",
+      "story": "A server-side request forgery finding coexists with exposed internal services. An attacker can pivot from the SSRF to reach databases, admin panels and metadata endpoints that are otherwise unreachable.",
+      "severity": "high",
+      "phases": ["Lateral Movement"],
+      "scope": "global",
+      "requires": [
+        {"any": [{"category": "ssrf"}]},
+        {"any": [{"category": "service-exposure"}, {"private_host": true}]}
+      ]
+    },
+    {
+      "id": "VS-005",
+      "name": "Database service directly exposed",
+      "story": "A database listener is reachable from the scanner's network segment. Combined with credential attacks this usually means full data compromise; databases should never be remotely reachable like this.",
+      "severity": "high",
+      "phases": ["Initial Access"],
+      "scope": "host",
+      "requires": [
+        {"any": [{"db_port": true}, {"name_re": "(?i)mysql|mariadb|postgres|mssql|mongo|redis|elasticsearch|couchdb"}]}
+      ]
+    },
+    {
+      "id": "VS-006",
+      "name": "Account takeover surface: enumeration + weak auth",
+      "story": "Username/user enumeration paired with weak or unprotected authentication gives an attacker a reliable, low-noise path into valid accounts (password spray, targeted resets).",
+      "severity": "medium",
+      "phases": ["Initial Access"],
+      "scope": "host",
+      "requires": [
+        {"any": [{"category": "user-enumeration"}]},
+        {"any": [{"category": "auth-weak"}, {"category": "default-creds"}, {"category": "missing-header"}]}
+      ]
+    },
+    {
+      "id": "VS-007",
+      "name": "Full web compromise path: injection + weak access control",
+      "story": "An injection-class finding plus an auth/admin weakness on the same host means an attacker can go from data theft to application takeover in a single engagement.",
+      "severity": "critical",
+      "phases": ["Execution", "Privilege Escalation"],
+      "scope": "host",
+      "requires": [
+        {"any": [{"category": "sqli"}, {"category": "command-injection"}, {"category": "xss"}, {"category": "path-traversal"}]},
+        {"any": [{"category": "admin-panel"}, {"category": "auth-weak"}, {"category": "default-creds"}]},
+        {"any": [{"severity_min": "medium"}]}
+      ]
+    },
+    {
+      "id": "VS-008",
+      "name": "Broad internal service exposure",
+      "story": "Multiple services are exposed on this host beyond the expected web ports. Every extra listener widens the attack surface - old SSH builds, databases, message brokers and management consoles are favorite pivots.",
+      "severity": "medium",
+      "phases": ["Reconnaissance", "Lateral Movement"],
+      "scope": "host",
+      "requires": [
+        {"min_count": 3, "any": [{"category": "service-exposure"}, {"category": "tech-detect"}]}
+      ]
+    }
+  ]
+}
